@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import { SearchRequest, SearchResponse, ErrorResponse } from '../types';
+import type { SearchRequest, SearchResponse, ErrorResponse } from '../types';
 
 // Get API URL from environment variable or use default
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';

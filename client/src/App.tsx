@@ -2,7 +2,7 @@ import { useState } from 'react';
 import SearchInput from './components/SearchInput';
 import SearchResults from './components/SearchResults';
 import { searchFAQs } from './services/api';
-import { FAQ, SearchState } from './types';
+import type { FAQ, SearchState } from './types';
 import './App.css';
 
 function App() {

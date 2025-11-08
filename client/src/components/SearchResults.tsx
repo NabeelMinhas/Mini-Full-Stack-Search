@@ -1,5 +1,5 @@
 import React from 'react';
-import { FAQ, SearchState } from '../types';
+import type { FAQ, SearchState } from '../types';
 import './SearchResults.css';
 
 interface SearchResultsProps {
