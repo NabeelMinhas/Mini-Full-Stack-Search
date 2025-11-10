@@ -8,14 +8,14 @@
   font-weight: 400;
 
   /* Colors */
-  --primary-color: #4f46e5;
-  --primary-hover: #4338ca;
-  --secondary-color: #7c3aed;
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary-color: #6366f1;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
   --background: #ffffff;
-  --background-secondary: #f9fafb;
-  --border-color: #e5e7eb;
+  --background-secondary: #f8fafc;
+  --border-color: #e2e8f0;
   --error-color: #ef4444;
   --success-color: #10b981;
   --warning-color: #eab308;

@@ -71,14 +71,7 @@ function App() {
 
       <footer className="app-footer">
         <p>
-          Built with React + TypeScript + Express |{' '}
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View on GitHub
-          </a>
+          Built with React + TypeScript + Express
         </p>
       </footer>
     </div>

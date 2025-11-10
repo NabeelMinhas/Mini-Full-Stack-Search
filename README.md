@@ -1,265 +1,131 @@
-# Mini Full-Stack Search
+# 🔍 Mini Full-Stack Search
 
-A compact search application built with React, Express, and TypeScript that retrieves and displays top matches from a local JSON dataset.
+A professional, full-featured search application built with React, Express, and TypeScript. Features a modern UI with real-time search, intelligent ranking, and comprehensive error handling.
 
-## 🏗️ Architecture
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
 
-### Technology Stack
-- **Frontend**: React 19 + TypeScript + Vite
-- **Backend**: Node.js + Express + TypeScript
-- **Development**: Concurrent dev servers with hot reload
+## 🎥 Live Demo
 
-### Project Structure
-```
-mini-search/
-├── client/                 # React frontend
-│   ├── src/
-│   │   ├── components/     # React components
-│   │   ├── services/       # API client
-│   │   ├── types/          # TypeScript types
-│   │   └── App.tsx         # Main app component
-│   └── package.json
-│
-├── server/                 # Express backend
-│   ├── src/
-│   │   ├── routes/         # API routes
-│   │   ├── services/       # Business logic
-│   │   ├── types/          # TypeScript types
-│   │   └── index.ts        # Server entry point
-│   ├── data/
-│   │   └── faqs.json       # Search dataset
-│   └── package.json
-│
-└── package.json            # Root scripts
-```
+**[📺 Watch Demo Video](https://jam.dev/c/0bbdddee-5d15-4a0a-8e19-d56d54187ef9)** - See the application in action with full search functionality!
 
-## 🚀 Getting Started
+## ✨ Features
+
+### 🎯 Core Functionality
+- ✅ **Smart Search Algorithm** - Keyword-based scoring with relevance ranking
+- ✅ **Top 3 Results** - Maximum of 3 most relevant results per search
+- ✅ **Real-time Validation** - Instant feedback on empty queries
+- ✅ **Error Handling** - Comprehensive error states (400, 500)
+- ✅ **No External Dependencies** - Pure JavaScript search logic
+
+### 🎨 Professional UI/UX
+- ✅ **Modern Design** - Professional gradient header with pattern overlay
+- ✅ **Elevated Search Bar** - Card-based design with focus animations
+- ✅ **Interactive Results** - Smooth hover effects and micro-interactions
+- ✅ **5 UI States** - Idle, Loading, Success, Empty, Error
+- ✅ **Fully Responsive** - Mobile-first design, works on all devices
+- ✅ **Accessibility** - ARIA labels, keyboard navigation, screen reader support
+
+### 🌟 Bonus Features
+- ✅ **Smart Summary** - 2-3 sentence combined summary of top results
+- ✅ **Source Tracking** - Shows source IDs for each result
+- ✅ **Animated States** - Bounce, shake, and fade animations
+- ✅ **Premium Styling** - Gradient buttons, shadows, and transitions
+
+## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm (v9 or higher)
+- **Node.js**: v18.0.0 or higher
+- **npm**: v9.0.0 or higher
 
-### Installation
+### Installation & Setup
 
-1. **Clone the repository**
+**Step 1: Clone the repository**
    ```bash
    git clone <repository-url>
    cd mini-search
    ```
 
-2. **Install root dependencies**
+**Step 2: Install all dependencies**
    ```bash
-   npm install
+npm install              # Install concurrently
+npm run install:all      # Install client + server dependencies
    ```
 
-3. **Install all dependencies (client + server)**
+**Step 3: Set up environment variables (Optional)**
    ```bash
-   npm run install:all
-   ```
+# Server environment (defaults work out of the box)
+cp server/.env.example server/.env
 
-### Running the Application
+# Client environment (defaults work out of the box)
+cp client/.env.example client/.env
+```
 
-**Start both client and server concurrently:**
+**Step 4: Start the application**
 ```bash
 npm run dev
 ```
 
-This will start:
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
+This single command starts both servers concurrently:
+- 🎨 **Frontend**: http://localhost:5173
+- ⚡ **Backend**: http://localhost:5000
+- 🏥 **Health Check**: http://localhost:5000/health
 
-**Or run individually:**
+### Alternative: Run Individually
+
 ```bash
-# Run only backend
+# Terminal 1 - Backend only
 npm run dev:server
 
-# Run only frontend
+# Terminal 2 - Frontend only
 npm run dev:client
 ```
 
-## 🔌 API Documentation
+## 🏗️ Architecture
 
-### POST /api/search
+### Technology Stack
+- **Frontend**: React 19.1 + TypeScript 5.9 + Vite 7.1
+- **Backend**: Node.js + Express 4.18 + TypeScript 5.3
+- **HTTP Client**: Axios 1.6
+- **Dev Tools**: Nodemon, ts-node, Concurrently
 
-Search for FAQs based on a query string.
-
-**Endpoint:** `http://localhost:5000/api/search`
-
-**Request Body:**
-```json
-{
-  "query": "trust badges"
-}
+### Project Structure
 ```
-
-**Success Response (200):**
-```json
-{
-  "results": [
-    {
-      "id": "1",
-      "title": "Trust badges near CTA",
-      "body": "Adding trust badges near the primary CTA increased signups by 12%."
-    }
-  ],
-  "summary": "Adding trust badges near the primary CTA increased signups by 12%.",
-  "sources": ["1"]
-}
+mini-search/
+├── client/                      # React Frontend (Port 5173)
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── SearchInput.tsx      # Search input with validation
+│   │   │   ├── SearchInput.css      # Elevated card styling
+│   │   │   ├── SearchResults.tsx    # Results display with states
+│   │   │   └── SearchResults.css    # Professional card design
+│   │   ├── services/
+│   │   │   └── api.ts               # Axios API client
+│   │   ├── types/
+│   │   │   └── index.ts             # TypeScript interfaces
+│   │   ├── App.tsx                  # Main application
+│   │   ├── App.css                  # App layout styles
+│   │   ├── index.css                # Global styles & variables
+│   │   └── main.tsx                 # React entry point
+│   ├── .env.example                 # Environment template
+│   └── package.json
+│
+├── server/                      # Express Backend (Port 5000)
+│   ├── src/
+│   │   ├── routes/
+│   │   │   └── search.ts            # POST /api/search endpoint
+│   │   ├── services/
+│   │   │   └── searchService.ts     # Search algorithm & ranking
+│   │   ├── types/
+│   │   │   └── index.ts             # TypeScript interfaces
+│   │   └── index.ts                 # Express server setup
+│   ├── data/
+│   │   └── faqs.json                # FAQ dataset (5 items)
+│   ├── .env.example                 # Environment template
+│   └── package.json
+│
+├── package.json                 # Root scripts for dev workflow
+└── README.md
 ```
-
-**Empty Query Error (400):**
-```json
-{
-  "error": "Query is required"
-}
-```
-
-**No Matches (200):**
-```json
-{
-  "results": [],
-  "message": "No matches found for your query"
-}
-```
-
-**Server Error (500):**
-```json
-{
-  "error": "Internal server error"
-}
-```
-
-## 🎯 Features
-
-### Core Features
-- ✅ Full-text search across FAQ dataset
-- ✅ Relevance-based ranking (top 3 results)
-- ✅ Keyword scoring with title/body weighting
-- ✅ Case-insensitive matching
-- ✅ Loading states
-- ✅ Empty states
-- ✅ Error handling
-
-### Bonus Features
-- ✅ Combined summary of top matches
-- ✅ Source IDs in response
-
-## 🧪 Testing the Search
-
-### Test Cases
-
-1. **Query: "trust badges"**
-   - Expected: Item #1 as top result
-   - Validates: Correct relevance ranking
-
-2. **Empty query**
-   - Expected: 400 error
-   - Validates: Input validation
-
-3. **Query: "nonexistent"**
-   - Expected: Empty results with friendly message
-   - Validates: No-match handling
-
-4. **Query: "form"**
-   - Expected: Item #2 as top result
-   - Validates: Body content matching
-
-## 🧠 Search Algorithm
-
-The search engine uses a **keyword-based scoring system**:
-
-1. **Query Processing**: Lowercase normalization, tokenization
-2. **Scoring Weights**:
-   - Exact phrase match in title: +10 points
-   - Exact phrase match in body: +5 points
-   - Individual term in title: +3 points per occurrence
-   - Individual term in body: +1 point per occurrence
-3. **Result Selection**: Top 3 by score, descending order
-
-### Example
-Query: `"trust badges"`
-- Item #1 title contains "trust badges" → Score: 10 (phrase) + 6 (2 terms × 3) = 16
-- Item #2 body contains "badges" → Score: 0 (no phrase) + 1 (1 term) = 1
-
-Result: Item #1 ranks first ✅
-
-## 📁 Dataset
-
-The search operates on `/server/data/faqs.json` containing 5 FAQ items about A/B testing and conversion optimization.
-
-## 🔐 Environment Variables
-
-### Server (.env)
-```
-PORT=5000
-NODE_ENV=development
-```
-
-### Client (.env)
-```
-VITE_API_URL=http://localhost:5000
-```
-
-**Note**: `.env` files are gitignored. Use `.env.example` as a template.
-
-## 🛠️ Development
-
-### Tech Choices & Rationale
-
-| Technology | Reason |
-|------------|--------|
-| **React** | Component-based architecture, easy state management |
-| **Vite** | Fast dev server, HMR, modern tooling |
-| **Express** | Lightweight, flexible, perfect for simple APIs |
-| **TypeScript** | Type safety, better developer experience |
-| **Axios** | Promise-based HTTP client with good error handling |
-
-### Code Structure Principles
-- Separation of concerns (routes, services, components)
-- Type-safe API contracts
-- Server-side search (data security)
-- No external dependencies for core search logic
-
-## 📦 Build for Production
-
-```bash
-# Build server
-cd server && npm run build
-
-# Build client
-cd client && npm run build
-
-# Run production server
-cd server && npm start
-```
-
-## 🤝 Assumptions Made
-
-1. Dataset is small (5 items) - no need for indexing/caching
-2. Simple keyword matching is sufficient (no fuzzy search)
-3. Top 3 results are adequate for UI display
-4. No authentication/authorization required
-5. Single-threaded Node.js is sufficient for traffic
-
-## 📊 Acceptance Criteria Coverage
-
-| Criteria | Status | Implementation |
-|----------|--------|----------------|
-| "trust badges" returns item #1 | ✅ | Title weighting in scoring |
-| Max 3 results, ordered | ✅ | `.slice(0, 3)` after sorting |
-| Empty query → 400 | ✅ | Express middleware validation |
-| No matches → empty array | ✅ | Filter by score > 0 |
-| Bonus: summary + sources | ✅ | Post-processing in API route |
-
-## 📝 License
-
-ISC
-
-## 👤 Author
-
-Your Name
-
----
-
-**Built with ❤️ using React + Express + TypeScript**
-
